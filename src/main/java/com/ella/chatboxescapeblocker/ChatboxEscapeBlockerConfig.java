@@ -42,8 +42,9 @@ public interface ChatboxEscapeBlockerConfig extends Config
 		keyName = "printOpenInterfaces",
 		name = "Print open interfaces",
 		description = "Check this to print the widget IDs of every currently-open interface (from the plugin's "
-			+ "modal widget list, plus the debug widget ID above if set) to the game chat. It's a one-shot "
-			+ "action, not a persistent setting - it unchecks itself right after printing."
+			+ "modal widget list, plus the debug widget ID above if set) to the game chat, and to show a "
+			+ "live infobox listing their names (hover it for the full list) for as long as this stays "
+			+ "checked. Uncheck to hide the infobox again."
 	)
 	default boolean printOpenInterfaces()
 	{

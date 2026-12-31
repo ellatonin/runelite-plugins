@@ -33,6 +33,8 @@ public final class BankingWidgets {
 			ModalWidget.of(InterfaceID.DeathCoffer.CONTENTS, "Death's Office coffer (death fee payment)"),
 
 			// Shop
-			ModalWidget.of(InterfaceID.Shopmain.ITEMS, "Generic shop interface"),
+			ModalWidget.of(InterfaceID.Shopmain.ITEMS, "Shop - Generic"),
+			ModalWidget.of(InterfaceID.Tanner.ROOT_GRAPHIC0, "Shop - Tanning"),
+			ModalWidget.of(InterfaceID.LostProperty.ROOT_MODEL0, "Shop - Perdu Lost Property"),
 	};
 }

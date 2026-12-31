@@ -2,10 +2,6 @@ package com.ella.chatboxescapeblocker.widgets;
 
 import net.runelite.api.gameval.InterfaceID;
 
-/**
- * Skill guides, character summary, worn equipment, social, and other UI tab
- * interfaces.
- */
 public final class UserInterfaceWidgets {
 	private UserInterfaceWidgets() {
 	}
@@ -23,9 +19,6 @@ public final class UserInterfaceWidgets {
 			ModalWidget.of(InterfaceID.CaRewards.REWARDS_CONTENT, "Character summary - combat achievement rewards"),
 			ModalWidget.of(InterfaceID.CollectionOverview.INFINITY, "Collection log overview tab"),
 			ModalWidget.of(InterfaceID.Collection.UNIVERSE, "Collection log"),
-			ModalWidget.of(InterfaceID.QuestjournalOverview.INFINITY, "Quest journal overview tab"),
-			ModalWidget.of(InterfaceID.Questjournal.INFINITY, "Quest journal"),
-			ModalWidget.of(InterfaceID.Journalscroll.UNIVERSE, "Quest journal scroll"),
 			ModalWidget.of(InterfaceID.Minigames.INFINITE, "Minigames tab (also the spellbook switcher button)"),
 
 			// Worn Equipment

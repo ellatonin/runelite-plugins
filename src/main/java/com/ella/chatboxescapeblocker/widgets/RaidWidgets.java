@@ -2,10 +2,6 @@ package com.ella.chatboxescapeblocker.widgets;
 
 import net.runelite.api.gameval.InterfaceID;
 
-/**
- * Chambers of Xeric, Theatre of Blood, Tombs of Amascut, and the unreleased 4th
- * raid.
- */
 public final class RaidWidgets {
 	private RaidWidgets() {
 	}
@@ -13,12 +9,12 @@ public final class RaidWidgets {
 	public static final ModalWidget[] WIDGETS = {
 
 			// Chambers of Xeric
-			ModalWidget.of(InterfaceID.RaidsStoragePrivate.UNIVERSE, "COX - private storage"),
-			ModalWidget.of(InterfaceID.RaidsStorageShared.UNIVERSE, "COX - shared storage (untested)"),
-			ModalWidget.of(InterfaceID.RaidsRewards.CONTENT, "COX - reward chest (untested)"),
-			ModalWidget.of(InterfaceID.RaidsChallenge.UNIVERSE, "COX - challenge mode screen"),
-			ModalWidget.of(InterfaceID.RaidsLobbyPartylist.UNIVERSE, "COX - party list (lobby)"),
-			ModalWidget.of(InterfaceID.RaidsLobbyPartydetails.UNIVERSE, "COX - party details (lobby)"),
+			ModalWidget.of(InterfaceID.RaidsLobbyPartylist.UNIVERSE, "COX - Recruiting board"),
+			ModalWidget.of(InterfaceID.RaidsLobbyPartydetails.UNIVERSE, "COX - Party details"),
+			ModalWidget.of(InterfaceID.RaidsChallenge.UNIVERSE, "COX - Challenge Mode scoreboard"),
+			ModalWidget.of(InterfaceID.RaidsStoragePrivate.UNIVERSE, "COX - Private storage"),
+			ModalWidget.of(InterfaceID.RaidsStorageShared.UNIVERSE, "COX - Shared storage"),
+			ModalWidget.of(InterfaceID.RaidsRewards.CONTENT, "COX - Rewards chest"),
 
 			// Theatre of Blood
 			ModalWidget.of(InterfaceID.TobPartylist.UNIVERSE, "TOB - party list"),
@@ -30,13 +26,14 @@ public final class RaidWidgets {
 			// Tombs of Amascut
 			ModalWidget.of(InterfaceID.ToaPartylist.UNIVERSE, "TOA - party list"),
 			ModalWidget.of(InterfaceID.ToaPartydetails.UNIVERSE, "TOA - party details"),
-			ModalWidget.of(InterfaceID.ToaMidraidlootBag.ITEMS, "TOA - mid-raid loot bag (untested)"),
-			ModalWidget.of(InterfaceID.ToaChests.CONTENT, "TOA - reward chest (untested)"),
-			ModalWidget.of(InterfaceID.ToaScoreboard.UNIVERSE, "TOA - scoreboard"),
+			ModalWidget.of(InterfaceID.ToaMidraidlootBag.ITEMS, "TOA - mid-raid loot bag"),
+			ModalWidget.of(InterfaceID.ToaChests.CONTENT, "TOA - reward chest"),
+			ModalWidget.of(InterfaceID.ToaScoreboard.UNIVERSE, "TOA - Scoreboard"),
 
 			// Fraccin
-			ModalWidget.of(InterfaceID.TfaPartylist.UNIVERSE, "TFA - party list"),
-			ModalWidget.of(InterfaceID.TfaChests.UNIVERSE, "TFA - reward chest"),
-			ModalWidget.of(InterfaceID.TfaStats.INFINITY, "TFA - stats screen"),
+			ModalWidget.of(InterfaceID.TfaPartylist.UNIVERSE, "TFA - Grouping Board"),
+			ModalWidget.of(InterfaceID.TfaPartydetails.UNIVERSE, "TFA - Party details"),
+			ModalWidget.of(InterfaceID.TfaChests.UNIVERSE, "TFA - Rewards chest"),
+			ModalWidget.of(InterfaceID.TfaStats.INFINITY, "TFA - Stats"),
 	};
 }

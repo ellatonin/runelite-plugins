@@ -8,6 +8,8 @@ public final class PlayerHouseWidgets {
 	}
 
 	public static final ModalWidget[] WIDGETS = {
+			// Bugged
+			// ModalWidget.of(InterfaceID.PohBoard.UNIVERSE, "POH - Advertisingment Board"),
 			ModalWidget.of(InterfaceID.Telenexus.UNIVERSE, "POH - Nexus Teleport config"),
 			ModalWidget.of(InterfaceID.TelenexusTeleport.UNIVERSE, "POH - Nexus Teleport list"),
 			ModalWidget.of(InterfaceID.TeletabsCraftIf.UNIVERSE, "POH - Teleport tablet crafting"),
@@ -21,5 +23,8 @@ public final class PlayerHouseWidgets {
 			ModalWidget.of(InterfaceID.Questdisplay.UNIVERSE, "POH - Quest display case)"),
 			ModalWidget.of(InterfaceID.PohJewelleryBox.UNIVERSE, "POH - Jewellery box teleports"),
 			ModalWidget.of(InterfaceID.PohFurnitureCreation.UNIVERSE, "POH - Furniture building menu"),
+			ModalWidget.of(InterfaceID.PohAddRoom.UNIVERSE, "POH - Add room"),
+			// Bugged
+			ModalWidget.of(InterfaceID.PohViewer.UNIVERSE, "POH - Room viewer"),
 	};
 }

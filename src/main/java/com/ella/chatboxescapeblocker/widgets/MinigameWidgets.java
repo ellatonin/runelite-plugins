@@ -2,30 +2,33 @@ package com.ella.chatboxescapeblocker.widgets;
 
 import net.runelite.api.gameval.InterfaceID;
 
-/**
- * Minigame reward shops, Fortis Colosseum, membership benefits, and Wilderness
- * loot interfaces.
- */
 public final class MinigameWidgets {
 	private MinigameWidgets() {
 	}
 
 	public static final ModalWidget[] WIDGETS = {
 
-			// Minigames
-			ModalWidget.of(InterfaceID.BarbassaultRewardShop.BARBASSAULT_REWARDS, "Barbarian Assault reward shop"),
-			ModalWidget.of(InterfaceID.PestRewardshop.OPTIONS, "Pest Control reward shop"),
-			ModalWidget.of(InterfaceID.GiantsFoundryRewardShop.LIST, "Giants' Foundry reward shop"),
-			ModalWidget.of(InterfaceID.NzoneRewards.CONTENTS, "Nightmare Zone reward shop"),
-			ModalWidget.of(InterfaceID.SoulWarsRewards.CONTENTS, "Soul Wars reward shop"),
-			ModalWidget.of(InterfaceID.PvpArenaRewards.OPTIONS, "PvP Arena reward shop"),
-			ModalWidget.of(InterfaceID.SlayerRewards.CONTENTS, "Slayer reward shop"),
-			ModalWidget.of(InterfaceID.LeagueRewards.CONTENT, "Leagues reward shop"),
-			ModalWidget.of(InterfaceID.SpeedrunningRewards.CONTENT, "Speedrunning event reward shop"),
-			ModalWidget.of(InterfaceID.TrekRewards.UNIVERSE, "Trekking reward shop"),
-			ModalWidget.of(InterfaceID.FossilVolcanicShop.UNIVERSE, "Volcanic Mine reward shop (Fossil Island)"),
-			ModalWidget.of(InterfaceID.BarbassaultPlayerstat.ROOT_MODEL0, "Barbarian Assault personal stats screen"),
-			ModalWidget.of(InterfaceID.OmnishopMain.INFINITY, "Generic reward shop"),
+			// Reward shops
+			ModalWidget.of(InterfaceID.BarbassaultRewardShop.BARBASSAULT_REWARDS, "Reward shop - Barbarian Assault"),
+			ModalWidget.of(InterfaceID.PestRewardshop.OPTIONS, "Reward shop - Pest Control"),
+			ModalWidget.of(InterfaceID.GiantsFoundryRewardShop.LIST, "Reward shop - Giants' Foundry"),
+			ModalWidget.of(InterfaceID.NzoneRewards.CONTENTS, "Reward shop - Nightmare Zone"),
+			ModalWidget.of(InterfaceID.SoulWarsRewards.CONTENTS, "Reward shop - Soul Wars"),
+			ModalWidget.of(InterfaceID.PvpArenaRewards.OPTIONS, "Reward shop - PvP Arena"),
+			ModalWidget.of(InterfaceID.SlayerRewards.CONTENTS, "Reward shop - Slayer"),
+			ModalWidget.of(InterfaceID.LeagueRewards.CONTENT, "Reward shop - Leagues"),
+			ModalWidget.of(InterfaceID.SpeedrunningRewards.CONTENT, "Reward shop - Speedrunning"),
+			ModalWidget.of(InterfaceID.TrekRewards.UNIVERSE, "Reward shop - Temple Trekking"),
+			ModalWidget.of(InterfaceID.FossilVolcanicShop.UNIVERSE, "Reward shop - Volcanic Mine"),
+			ModalWidget.of(InterfaceID.BrRewardShop.UNIVERSE, "Reward shop - Last Man Standing"),
+			ModalWidget.of(InterfaceID.OmnishopMain.INFINITY, "Reward shop - Generic"),
+
+			// Non reward shops
+			ModalWidget.of(InterfaceID.BrLoadout.UNIVERSE, "Last Man Standing - Loadout"),
+			ModalWidget.of(InterfaceID.PvptutUi.UNIVERSE, "Peter Kayer - Challenges"),
+			ModalWidget.of(InterfaceID.PvpTut2026SetupInterface.UNIVERSE, "Peter Kayer - Loadout"),
+			ModalWidget.of(InterfaceID.BarbassaultPlayerstat.ROOT_MODEL0, "Barbasian Assult - Player Stats"),
+			ModalWidget.of(InterfaceID.Target.ROOT_GRAPHIC0, "Ranging Guild - Target"),
 
 	};
 }
