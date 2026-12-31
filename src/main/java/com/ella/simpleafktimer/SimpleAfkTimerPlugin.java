@@ -4,11 +4,14 @@ import com.google.inject.Provides;
 import java.awt.event.KeyEvent;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
+import java.util.HashSet;
+import java.util.Set;
 import javax.inject.Inject;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.events.ClientTick;
+import net.runelite.api.events.FocusChanged;
 import net.runelite.api.gameval.SpriteID;
 import net.runelite.client.Notifier;
 import net.runelite.client.config.ConfigManager;
@@ -64,6 +67,13 @@ public class SimpleAfkTimerPlugin extends Plugin implements KeyListener
 	 */
 	private int arrowKeyIdleTicks = Integer.MAX_VALUE;
 
+	/**
+	 * Arrow key codes currently held down, so {@link #keyPressed(KeyEvent)} can tell a genuine press
+	 * apart from the OS's auto-repeat {@code keyPressed} events fired continuously while a key is
+	 * held - only touched from whatever thread the AWT key listener fires on.
+	 */
+	private final Set<Integer> heldArrowKeys = new HashSet<>();
+
 	@Provides
 	SimpleAfkTimerConfig provideConfig(ConfigManager configManager)
 	{
@@ -84,6 +94,22 @@ public class SimpleAfkTimerPlugin extends Plugin implements KeyListener
 		notifiedThisSession = false;
 		arrowKeyPressed = false;
 		arrowKeyIdleTicks = Integer.MAX_VALUE;
+		heldArrowKeys.clear();
+	}
+
+	/**
+	 * Clears held-key tracking on defocus, since a key released while the client doesn't have focus
+	 * (e.g. alt-tabbing away while holding an arrow key) never generates a {@link
+	 * #keyReleased(KeyEvent)} to clear it - without this, that key would look "held" forever and
+	 * silently stop triggering new presses.
+	 */
+	@Subscribe
+	public void onFocusChanged(FocusChanged event)
+	{
+		if (!event.isFocused())
+		{
+			heldArrowKeys.clear();
+		}
 	}
 
 	/**
@@ -200,7 +226,12 @@ public class SimpleAfkTimerPlugin extends Plugin implements KeyListener
 			case KeyEvent.VK_DOWN:
 			case KeyEvent.VK_LEFT:
 			case KeyEvent.VK_RIGHT:
-				arrowKeyPressed = true;
+				// Set.add() returns false if the key was already held, filtering out the OS's
+				// auto-repeat keyPressed events fired continuously while the key stays down.
+				if (heldArrowKeys.add(e.getKeyCode()))
+				{
+					arrowKeyPressed = true;
+				}
 				break;
 		}
 	}
@@ -208,6 +239,7 @@ public class SimpleAfkTimerPlugin extends Plugin implements KeyListener
 	@Override
 	public void keyReleased(KeyEvent e)
 	{
+		heldArrowKeys.remove(e.getKeyCode());
 	}
 
 	/**
